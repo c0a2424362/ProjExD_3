@@ -166,8 +166,8 @@ class Explosion:
     爆発に関するクラス
     """
     def __init__(self, xy: tuple[int, int]):
-        self.imgs1 = pg.image.load(f"fig/explosion.png")
-        self.imgs2 = pg.transform.flip(pg.image.load(f"fig/explosion.png"), True, True)
+        self.imgs1 = pg.image.load(f"fig/explosion.gif")
+        self.imgs2 = pg.transform.flip(pg.image.load(f"fig/explosion.gif"), True, True)
         self.imgs = [self.imgs1, self.imgs2]
         self.center = xy
         self.life = 6  # 爆発エフェクトの持続時間（フレーム数）
