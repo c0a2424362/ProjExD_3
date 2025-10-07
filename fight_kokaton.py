@@ -144,7 +144,7 @@ class Bomb:
 
 class Score:
     """
-    スコアを管理するクラス
+    スコアに関するクラス
     """
     def __init__(self):
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
