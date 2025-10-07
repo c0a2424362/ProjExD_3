@@ -161,7 +161,22 @@ class Score:
         self.img = self.fonto.render("Score "+str(self.score), 0, self.fontocolor)
         screen.blit(self.img, self.center)
         
+class Explosion:
+    """
+    爆発に関するクラス
+    """
+    def __init__(self, xy: tuple[int, int]):
+        self.imgs1 = pg.image.load(f"fig/explosion.png")
+        self.imgs2 = pg.transform.flip(pg.image.load(f"fig/explosion.png"), True, True)
+        self.imgs = [self.imgs1, self.imgs2]
+        self.center = xy
+        self.life = 6  # 爆発エフェクトの持続時間（フレーム数）
 
+    def update(self, screen: pg.Surface, tmr: int):
+        life = self.life-1
+        if life > 0:
+            screen.blit(self.imgs[tmr % 2], self.center)
+            self.life = life
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
@@ -177,6 +192,7 @@ def main():
     score = Score()
     beam = None  # ゲーム初期化時にはビームは存在しない
     Beams = []
+    Explosions = []
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -206,11 +222,14 @@ def main():
                 if Beams[i] is not None:
                     if Beams[i].rct.colliderect(bomb.rct):
                         # ビームと爆弾の衝突判定
+                        Explosions.append(Explosion(bomb.rct))
                         Beams[i], bombs[b] = None, None
                         score.score += 1  # スコアを1点加算
                         bird.change_img(6, screen)
         bombs = [bomb for bomb in bombs if bomb is not None]
         Beams = [beam for beam in Beams if beam is not None]
+        for explosion in Explosions:
+            explosion.update(screen, tmr)
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
